@@ -117,6 +117,5 @@ See `outputs/run_summary.json` and `outputs/tables/` from the latest full run; t
 ## Files
 
 * `outputs/tables/*.csv`, `outputs/figures/*.png` (13 figures, numbered in the order of Section 3.13), `outputs/run_summary.json`.
-* `data/points.csv`, `data/static.npz`, `data/islands_summary.csv`: Stage 1 static outputs. `data/panel.parquet/`: the panel (6 part files).
+* `data/points.csv`, `data/static.npz`, `data/islands_summary.csv`: Stage 1 static outputs. `data/panel.parquet/`: the panel (6 part files, about 320 MB, included in the repo so Stage 2 runs straight after cloning).
 * `data/_pass1.pkl` (about 350 MB): Stage 1 intermediate cache of per-scene extractions, written by `build_panel --phase 1` and read by `--phase 2`. Safe to delete after the panel is built.
-* `data/_to_delete/`: broken partial panel files left by an interrupted run. Not used by anything; delete the folder.
