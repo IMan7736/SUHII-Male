@@ -35,9 +35,25 @@ This notebook reproduces the results in Section 4 of the report from the analysi
 acquisition dates are held out and scored across all twelve islands. Stochastic models use seeds 42, 43 and 44 and are
 reported as mean ± sd; MLR and persistence are deterministic.
 
-**How it runs.** With `RECOMPUTE = False` (default) the notebook loads the panel, checks that it is the panel the saved
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/IMan7736/SUHII-Male/blob/main/suhi_stage2_executed.ipynb)
+
+**How it runs.** In Google Colab, run the setup cell first: it clones the
+[GitHub repository](https://github.com/IMan7736/SUHII-Male) (code, panel and saved outputs, about 330 MB) and
+works from it. Locally it does nothing. With `RECOMPUTE = False` (default) the notebook loads the panel, checks that it is the panel the saved
 results came from, and displays the tables and figures from `python run_all.py`, the run reported in the paper. With
 `RECOMPUTE = True` it re-fits every model here instead (about 4-4.5 hours on a desktop CPU)."""))
+
+cells.append(code("""# Setup for Google Colab: fetch the code, panel and saved outputs from GitHub (skipped when run locally)
+import os, sys, subprocess
+IN_COLAB = "google.colab" in sys.modules
+REPO = "https://github.com/IMan7736/SUHII-Male.git"
+if IN_COLAB and not os.path.isdir("suhi"):
+    if not os.path.isdir("/content/SUHII-Male"):
+        subprocess.run(["git", "clone", "-q", "--depth", "1", REPO, "/content/SUHII-Male"], check=True)
+    os.chdir("/content/SUHII-Male")
+if os.getcwd() not in sys.path:
+    sys.path.insert(0, os.getcwd())
+print("running in", "Google Colab" if IN_COLAB else "a local copy of the repository")"""))
 
 cells.append(code("""RECOMPUTE = False
 
