@@ -8,6 +8,23 @@ Two stages, as in Section 3.1 of the paper. Stage 1 reads the local `AAI_dataset
 | **1** `stage1_local/` | WorldCover + OSM + Overture -> islands and sample pixels; Landsat 8/9 L2 + thermal bands + ERA5 -> pixel x date panel (parquet) | the dataset folder and `landsat_thermal/` |
 | **2** `suhi/`, `run_all.py`, `suhi_stage2.ipynb` | Clustering, CNN, DNN, LSTM, gap-filling, sensitivity analysis | Python (torch, scikit-learn, xgboost) |
 
+## Quick start (after cloning)
+
+The built panel (`data/panel.parquet/`) is in the repo, so **skip Stage 1**: it needs the raw `AAI_datasets` folder (Landsat, WorldCover, OSM, ERA5, thermal exports), which is not on GitHub.
+
+```bash
+git clone https://github.com/IMan7736/SUHII-Male.git
+cd SUHII-Male
+python -m venv .venv
+.venv\Scripts\activate                     # Windows;  source .venv/bin/activate on Linux/macOS
+pip install -r requirements.txt
+pytest -q                                  # check the install (16 tests)
+python run_all.py > run.log                # full 3-seed run, about 4-4.5 hours on a desktop CPU
+python -m nbconvert --to notebook --execute suhi_stage2.ipynb --output suhi_stage2_executed.ipynb
+```
+
+To just look at the results without running anything, open `suhi_stage2_executed.ipynb`, `outputs/tables/`, `outputs/figures/` and `outputs/run_summary.json`.
+
 ## Install
 
 One environment runs both stages (`requirements.txt` lists Stage 1 and Stage 2 packages with the tested minimum versions):
@@ -32,11 +49,13 @@ python -m stage1_local.build_panel          # -> data/panel.parquet (about 5 min
 # Stage 2
 python run_all.py                           # real panel -> outputs/tables, outputs/figures, outputs/run_summary.json
 python make_notebook.py
-jupyter nbconvert --to notebook --execute suhi_stage2.ipynb --output suhi_stage2_executed.ipynb
+python -m nbconvert --to notebook --execute suhi_stage2.ipynb --output suhi_stage2_executed.ipynb
 SUHI_FAST=1 python run_all.py --synthetic   # optional: quick smoke test on SYNTHETIC data (code test only)
 ```
 
-`run_all.py` prints as it goes (line-buffered), so `python run_all.py > run.log` can be followed live. With three seeds the full run takes roughly 3 hours on a desktop CPU; `SUHI_SEEDS=42` runs a single seed for a quick look (never report single-seed numbers).
+The `VAR=value command` lines are Linux/macOS (and Git Bash) syntax. In Windows Command Prompt, set the variable first: `set SUHI_FAST=1` then `python run_all.py --synthetic`; in PowerShell, `$env:SUHI_FAST=1`.
+
+`run_all.py` prints as it goes (line-buffered), so `python run_all.py > run.log` can be followed live. With three seeds the full run takes about 4-4.5 hours on a desktop CPU (the reported run took 261 minutes); `SUHI_SEEDS=42` runs a single seed for a quick look (never report single-seed numbers).
 
 The notebook checks the real panel, prints its size, and by default shows the tables and figures from the last `run_all.py` (it refuses to run if they came from a different panel). Set `RECOMPUTE = True` in its first cell to re-run every analysis inside the notebook. It never falls back to synthetic data unless `SUHI_ALLOW_SYNTHETIC=1` is set.
 
