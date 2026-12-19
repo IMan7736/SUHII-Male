@@ -1,0 +1,28 @@
+# Tested versions: Stage 1 on Python 3.10, Stage 2 on Python 3.13 (see outputs/run_summary.json "provenance").
+# One environment can run both stages:  python -m venv .venv && .venv\Scripts\activate && pip install -r requirements.txt
+# CPU-only PyTorch (smaller download, no GPU needed):
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu   (then pip install -r requirements.txt)
+
+# ---- shared
+numpy>=2.2
+pandas>=2.3
+pyarrow>=25
+
+# ---- Stage 1: build the panel from the dataset folder
+rasterio>=1.4
+pyproj>=3.7
+shapely>=2.1
+scipy>=1.15
+
+# ---- Stage 2: modelling, figures, notebook, tests
+scikit-learn>=1.6
+xgboost>=3.0
+torch>=2.5
+matplotlib>=3.9
+nbformat>=5.10
+nbconvert>=7.16
+jupyter
+pytest>=8
+
+# ---- optional: export the thermal bands from Google Earth Engine (stage1_local/export_thermal_gee.py)
+# earthengine-api>=1.7

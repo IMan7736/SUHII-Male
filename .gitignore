@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+data/panel.parquet/
+data/_pass1.pkl
+data/panel_test.parquet
+data/*.log
+data/islands_unmatched.csv
+data/_to_delete/
+run.log
+outputs.zip
+*.tgz
+.venv/
+draft.md

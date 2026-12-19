@@ -1,0 +1,3 @@
+method,k_chosen,selection_space,silhouette_raw,davies_bouldin_raw,silhouette_latent,davies_bouldin_latent,stability_ARI_mean,stability_ARI_sd,stability_ARI_min,n_resamples
+k-means,2,raw (standardised features),0.18589383363723755,1.9549976469769488,,,0.9820069535589132,0.006116696673098752,0.9765106407028291,5
+DEC,2,raw (standardised features),0.16556517779827118,2.1648734464433996,0.8501834273338318,0.19417835102743788,0.6066447765099443,0.33788080382284097,0.003927254695108795,5

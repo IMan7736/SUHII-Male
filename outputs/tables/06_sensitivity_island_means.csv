@@ -1,0 +1,21 @@
+variant,island,mean_suhii,n
+baseline,Hulhule,5.253519823511751,38883
+baseline,Hulhumale,4.459526785525261,39670
+baseline,Male,5.516958029274262,40810
+baseline,Thilafushi,5.000245198604733,38465
+baseline,Vilimale,2.4727952745682056,37151
+QC off,Hulhule,5.314359292341687,39286
+QC off,Hulhumale,4.472930514442722,39914
+QC off,Male,5.703475583105843,41471
+QC off,Thilafushi,5.070317599873152,38866
+QC off,Vilimale,2.4674990700965056,37255
+class-based emissivity,Hulhule,5.701152248599302,38898
+class-based emissivity,Hulhumale,4.883992471884768,39690
+class-based emissivity,Male,6.085728729678504,40836
+class-based emissivity,Thilafushi,5.385148965133177,38465
+class-based emissivity,Vilimale,2.8527484818167808,37173
+pure-land pixels,Hulhule,5.109363967664638,25644
+pure-land pixels,Hulhumale,4.442468392216094,27595
+pure-land pixels,Male,5.350572264370942,32901
+pure-land pixels,Thilafushi,4.794827396146449,19602
+pure-land pixels,Vilimale,2.556143368906688,25506
